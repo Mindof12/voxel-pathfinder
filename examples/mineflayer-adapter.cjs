@@ -1,3 +1,5 @@
+// Copy this file into a project that has mineflayer and voxel-pathfinder installed (npm i mineflayer voxel-pathfinder).
+// It is CommonJS (.cjs) because this repo is "type": "module".
 // Example only: adapt a mineflayer bot to the VoxelWorld interface.
 // mineflayer is NOT a dependency of voxel-pathfinder; install it yourself.
 const mineflayer = require('mineflayer');

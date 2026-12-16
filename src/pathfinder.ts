@@ -297,11 +297,7 @@ export function findPath(world: VoxelWorld, start: Vec3, options: PathOptions): 
   };
 
   while (heap.size > 0) {
-    if (expanded >= maxNodes) {
-      status = 'partial';
-      break;
-    }
-    if (timeoutMs !== Infinity && (expanded & 127) === 0 && now() - t0 > timeoutMs) {
+    if (timeoutMs !== Infinity && (expanded & 15) === 0 && now() - t0 > timeoutMs) {
       status = 'timeout';
       break;
     }
@@ -310,6 +306,10 @@ export function findPath(world: VoxelWorld, start: Vec3, options: PathOptions): 
     if (isGoal(cur.x, cur.y, cur.z)) {
       status = 'found';
       goalNode = cur;
+      break;
+    }
+    if (expanded >= maxNodes) {
+      status = 'partial';
       break;
     }
     expanded++;
